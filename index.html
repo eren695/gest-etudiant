@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEST-ÉTUDIANT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1747b8">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#5d6b86;--line:#dde4f0;--brand:#1747b8;--brand2:#e8eefc;--sun:#f5b700;--ok:#1b8a5a;--bad:#c23b3b;--r:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#16203a;--ink:#eaf0ff;--mute:#9aa9c9;--line:#27345a;--brand:#6c97ff;--brand2:#1c2b52;--ok:#4cc790;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#16203a;--ink:#eaf0ff;--mute:#9aa9c9;--line:#27345a;--brand:#6c97ff;--brand2:#1c2b52;--ok:#4cc790;--bad:#ff7b7b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{padding:14px 18px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px}
+header small{color:var(--mute);display:block;font-size:12px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex:none;border:0;padding:0}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:84px;height:84px;font-size:28px}
+:root[data-theme="dark"] .av{color:#0d1424}
+main{padding:8px 16px;max-width:640px;margin:auto}
+.view{display:none}.view.on{display:block}
+h2{font-size:18px;margin:12px 0 10px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.today{background:var(--brand);color:#fff;border:0;padding:18px}
+:root[data-theme="dark"] .today{color:#0d1424}
+.today h3{margin:0 0 2px;font-size:13px;font-weight:600;opacity:.85}
+.today .big{font-size:22px;font-weight:800;margin-bottom:8px}
+.today ul{list-style:none;margin:0;padding:0}
+.today li{padding:7px 0;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;color:var(--ink);font:inherit;display:block;width:100%}
+.tile b{display:block;font-size:15px;margin-top:6px}.tile span{font-size:12px;color:var(--mute)}.tile i{font-style:normal;font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+:root[data-theme="dark"] .chip.on{color:#0d1424}
+input[type=search],input[type=text],input[type=email],input[type=password],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;margin:4px 0 10px}
+label.f{font-size:13px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mute{color:var(--mute);font-size:13px}
+.tag{font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--brand2);color:var(--brand)}
+.tag.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}.tag.bad{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.bar{height:10px;border-radius:99px;background:var(--brand2);overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.ann{cursor:pointer}.ann.unread{border-left:4px solid var(--sun)}.ann p{margin:6px 0 0;display:none}.ann.open p{display:block}
+.day{font-weight:800;margin:14px 0 6px}
+.slot{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.slot:first-child{border-top:0}.slot .t{width:92px;flex:none;font-weight:600;font-size:13px;color:var(--brand)}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+label.chk:first-of-type{border-top:0}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--brand)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;width:100%;margin-bottom:8px}
+:root[data-theme="dark"] .btn{color:#0d1424}
+.btn.alt{background:var(--brand2);color:var(--brand)}.btn.del{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.lock{text-align:center;padding:26px 14px}.lock i{font-style:normal;font-size:34px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-top:1px solid var(--line);text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;padding:6px 0;border-radius:10px}
+nav button i{display:block;font-style:normal;font-size:20px}
+nav button.on{color:var(--brand);font-weight:800;background:var(--brand2)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast.on{opacity:1}
+#auth{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 18px 30px;display:none}
+#auth.on{display:block}#auth .box{max-width:440px;margin:auto}
+#auth h1{font-size:26px;margin:10px 0 4px;font-weight:800}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="auth"><div class="box" id="authbox"></div></div>
+<header><div><h1>GEST-ÉTUDIANT</h1><small>Faculté des Sciences économiques et de gestion · UNIKIN</small></div><button class="av" id="hav" aria-label="Mon profil"></button></header>
+<main>
+<section class="view" id="accueil"></section><section class="view" id="horaires"></section><section class="view" id="cours"></section><section class="view" id="annonces"></section><section class="view" id="frais"></section><section class="view" id="inscription"></section><section class="view" id="resultats"></section><section class="view" id="enquete"></section><section class="view" id="profil"></section>
+</main>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('ge_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ge_'+k,JSON.stringify(v))}catch(e){toast('Stockage impossible sur cet appareil')}},del(k){try{localStorage.removeItem('ge_'+k)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)}
+let U=null;
+const us=(k,d)=>store.get('u_'+U.email+'_'+k,d),uset=(k,v)=>store.set('u_'+U.email+'_'+k,v);
+
+/* ---------- Données (sources : horaire L2 LMD A du 05/10/2026 et communiqué n° 570/2026) ---------- */
+const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const M='08h00 – 12h00',A='14h00 – 17h00',TPE=['TPE','Travail personnel de l’étudiant',''];
+const HOR={
+Lundi:[[M,...TPE],[A,'Comptabilité de société','Prof. Lukuitshi','Local 30']],
+Mardi:[[M,'Mathématiques analyse','Prof. Ekembe','Local 24'],[A,'Analyse financière','Dr Takubila','Local 24']],
+Mercredi:[[M,...TPE],[A,'Technique d’enquête','Prof. Sinzidi','Local 30']],
+Jeudi:[[M,'Gestion des projets','Prof. Mayembe','Local 24'],[A,'Statistique inférentielle','Prof. Kankwanda (suppl. Dr Wangi)','Local 24']],
+Vendredi:[[M,...TPE],[A,'Mathématiques algèbre','Prof. Kalonda','Local 30']],
+Samedi:[[M,'Entrepreneuriat','Prof. Baende','Local 30'],[A,...TPE]]};
+const FRAIS={total:300,tr:[['1re tranche',200,'2026-12-30','30 déc. 2026'],['2e tranche',100,'2027-02-28','28 févr. 2027']]};
+const ANN=[
+{id:1,cat:'Finance',d:'Communiqué n° 570/2026',t:'Frais académiques 2026-2027 : montants et échéances',x:'Classes montantes : 300 $ en deux tranches. 1re tranche de 200 $ à payer au plus tard le 30 décembre 2026. 2e tranche de 100 $ à payer au plus tard le 28 février (le communiqué indique 2026 ; l’année exacte est à confirmer au secrétariat). Classes de recrutement : 350 $ en tranche unique, au plus tard le 21 novembre 2026.'},
+{id:2,cat:'Cours',d:'Fait le 5 octobre 2026',t:'Horaire du 3e semestre, promotion L2 LMD A',x:'Les cours se déroulent du 26 octobre 2026 au 26 janvier 2027. Matin de 8h00 à 12h00, après-midi de 14h00 à 17h00. Horaire signé par le Vice-Doyen chargé de l’Enseignement.'},
+{id:3,cat:'Finance',d:'Rappel',t:'Prépare la 1re tranche avant le 30 décembre',x:'Garde ton reçu de paiement. Tu peux marquer la tranche comme payée dans la rubrique Frais pour suivre ta situation.'},
+{id:4,cat:'Cours',d:'Rappel',t:'Les TPE ne sont pas des cours en salle',x:'Les créneaux marqués TPE (travail personnel de l’étudiant) sont prévus le lundi matin, le mercredi matin, le vendredi matin et le samedi après-midi.'}];
+const DOCS=['Fiche d’inscription remplie','Preuve de paiement de la tranche en cours','Photo d’identité','Carte d’étudiant de l’année précédente','Attestation de réussite de la promotion précédente'];
+
+/* ---------- Authentification locale ---------- */
+async function hash(p,s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s+p)))}}
+const users=()=>store.get('users',{});
+function showAuth(mode){
+ $('#auth').classList.add('on');
+ const reg=mode==='register';
+ $('#authbox').innerHTML=`<div class="av big" style="margin:auto">GE</div><h1>${reg?'Créer mon compte':'Connexion'}</h1><p class="mute">${reg?'Renseigne tes informations pour accéder à ton espace étudiant.':'Content de te revoir. Connecte-toi pour continuer.'}</p>
+ ${reg?`<label class="f">Nom</label><input type="text" id="nom" autocomplete="family-name"><label class="f">Post-nom</label><input type="text" id="post"><label class="f">Prénom</label><input type="text" id="pre" autocomplete="given-name"><label class="f">Promotion</label><select id="promo"><option>L2 LMD/A Économie</option><option>Autre promotion</option></select>`:''}
+ <label class="f">Adresse e-mail</label><input type="email" id="em" autocomplete="email"><label class="f">Mot de passe${reg?' (6 caractères minimum)':''}</label><input type="password" id="pw" autocomplete="${reg?'new-password':'current-password'}">
+ <div class="err" id="err"></div><button class="btn" id="go">${reg?'Créer mon compte':'Se connecter'}</button><button class="btn alt" id="sw">${reg?'J’ai déjà un compte':'Créer un compte'}</button>
+ ${reg?'<p class="mute">Prototype : le compte est enregistré sur cet appareil uniquement. Une version officielle utiliserait un serveur sécurisé.</p>':''}`;
+ $('#sw').onclick=()=>showAuth(reg?'login':'register');
+ $('#go').onclick=async()=>{
+  const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,err=m=>$('#err').textContent=m;
+  if(!/^\S+@\S+\.\S+$/.test(em))return err('Entre une adresse e-mail valide.');
+  if(pw.length<6)return err('Le mot de passe doit avoir au moins 6 caractères.');
+  const all=users();
+  if(reg){
+   const nom=$('#nom').value.trim(),post=$('#post').value.trim(),pre=$('#pre').value.trim();
+   if(!nom||!post)return err('Le nom et le post-nom sont obligatoires.');
+   if(all[em])return err('Un compte existe déjà avec cet e-mail. Connecte-toi.');
+   const salt=Math.random().toString(36).slice(2);
+   all[em]={email:em,nom,post,pre,promo:$('#promo').value,salt,h:await hash(pw,salt),photo:''};
+   store.set('users',all);store.set('session',em);U=all[em];start();toast('Compte créé. Bienvenue !');
+  }else{
+   const u=all[em];if(!u||u.h!==await hash(pw,u.salt))return err('E-mail ou mot de passe incorrect.');
+   store.set('session',em);U=u;start();
+  }};
+}
+function avatar(el,big){el.innerHTML=U.photo?`<img src="${U.photo}" alt="">`:esc((U.nom[0]||'')+(U.post[0]||'')).toUpperCase()}
+function start(){$('#auth').classList.remove('on');avatar($('#hav'));if(!location.hash||location.hash==='#')location.hash='accueil';route()}
+
+/* ---------- Navigation ---------- */
+const VIEWS=[['accueil','🏠','Accueil'],['horaires','🗓️','Horaires'],['annonces','📣','Annonces'],['frais','💳','Frais'],['profil','👤','Profil']];
+$('#nav').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}"><i>${v[1]}</i>${v[2]}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v};
+$('#hav').onclick=()=>location.hash='profil';
+const daysTo=s=>Math.ceil((new Date(s+'T23:59:59')-new Date())/864e5);
+
+function accueil(){
+ const j=JOURS[new Date().getDay()],list=HOR[j]||[];
+ const n=ANN.filter(a=>!us('read',[]).includes(a.id)).length;
+ const paid=us('paid',[]),sum=FRAIS.tr.reduce((s,t,i)=>s+(paid.includes(i)?t[1]:0),0);
+ const nx=FRAIS.tr.findIndex((t,i)=>!paid.includes(i)),t=FRAIS.tr[nx];
+ const tiles=[['horaires','🗓️','Horaires','Semaine complète'],['cours','📚','Cours','6 cours + TPE'],['annonces','📣','Annonces',n+' non lue(s)'],['frais','💳','Frais','Payé : '+Math.round(sum/FRAIS.total*100)+' %'],['inscription','📝','Inscription','Pièces à préparer'],['resultats','🎓','Résultats','Version ultérieure'],['enquete','🗣️','Donner mon avis','Aide le projet'],['profil','👤','Mon profil','Compte et photo']];
+ const dd=t?daysTo(t[2]):0;
+ $('#accueil').innerHTML=`<p style="margin:6px 0 10px"><b>Bonjour ${esc(U.pre||U.nom)}</b> <span class="mute">· ${esc(U.promo)}</span></p>
+ <div class="card today"><h3>Aujourd’hui</h3><div class="big">${j}</div>${list.length?'<ul>'+list.map(c=>`<li><span>${esc(c[1])}</span><span>${c[0].split(' – ')[0]}${c[3]?' · '+c[3]:''}</span></li>`).join('')+'</ul>':'<div>Pas de cours aujourd’hui.</div>'}</div>
+ ${t?`<div class="card row"><div><b>${t[0]} : ${t[1]} $</b><div class="mute">À payer avant le ${t[3]}</div></div><span class="tag ${dd<0?'bad':''}">${dd<0?'Échéance passée':dd+' jour(s)'}</span></div>`:'<div class="card"><b>Frais réglés</b><div class="mute">Toutes les tranches sont marquées comme payées.</div></div>'}
+ <h2>Rubriques</h2><div class="grid">${tiles.map(t=>`<button class="tile" data-go="${t[0]}"><i>${t[1]}</i><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>`;
+ $('#accueil').onclick=e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go};
+}
+function horaires(){
+ $('#horaires').innerHTML=`<h2>Horaire du 3e semestre</h2><div class="card mute">Promotion L2 LMD A · du 26 octobre 2026 au 26 janvier 2027 · pause entre 12h00 et 14h00</div>`+Object.keys(HOR).map(d=>`<div class="day">${d}${d===JOURS[new Date().getDay()]?' <span class="tag">Aujourd’hui</span>':''}</div><div class="card">${HOR[d].map(c=>`<div class="slot"><div class="t">${c[0]}</div><div><b>${esc(c[1])}</b><div class="mute">${esc(c[2])}${c[3]?' · '+c[3]:''}</div></div></div>`).join('')}</div>`).join('');
+}
+function cours(){
+ const L=[];Object.keys(HOR).forEach(d=>HOR[d].forEach(c=>{if(c[1]!=='TPE')L.push([c[1],c[2],c[3],d])}));
+ $('#cours').innerHTML=`<h2>Cours de la L2 LMD A</h2><input type="search" id="q" placeholder="Rechercher un cours ou un enseignant"><div id="cl"></div><div class="card mute">TPE = travail personnel de l’étudiant (4 créneaux par semaine).</div>`;
+ const draw=()=>{const q=$('#q').value.toLowerCase();const r=L.filter(c=>(c[0]+c[1]).toLowerCase().includes(q));$('#cl').innerHTML=r.length?r.map(c=>`<div class="card"><b>${esc(c[0])}</b><div class="mute">${esc(c[1])}</div><div class="row" style="margin-top:6px"><span class="tag">${c[3]}</span><span class="mute">${c[2]}</span></div></div>`).join(''):'<p class="mute">Aucun cours ne correspond. Essaie un autre mot.</p>'};
+ $('#q').oninput=draw;draw();
+}
+let filt='Toutes';
+function annonces(){
+ const read=us('read',[]),cats=['Toutes','Finance','Cours'];
+ $('#annonces').innerHTML=`<h2>Annonces</h2><div class="chips">${cats.map(c=>`<button class="chip${c===filt?' on':''}" data-c="${c}">${c}</button>`).join('')}</div>`+
+ ANN.filter(a=>filt==='Toutes'||a.cat===filt).map(a=>`<div class="card ann${read.includes(a.id)?'':' unread'}" data-id="${a.id}"><div class="row"><span class="tag">${a.cat}</span><span class="mute">${a.d}</span></div><b>${a.t}</b><p>${a.x}</p></div>`).join('');
+ $('#annonces').onclick=e=>{const c=e.target.closest('.chip');if(c){filt=c.dataset.c;annonces();return}
+  const a=e.target.closest('.ann');if(a){a.classList.toggle('open');const id=+a.dataset.id,r=us('read',[]);if(!r.includes(id)){r.push(id);uset('read',r);a.classList.remove('unread')}}};
+}
+function frais(){
+ const paid=us('paid',[]),sum=FRAIS.tr.reduce((s,t,i)=>s+(paid.includes(i)?t[1]:0),0),pct=Math.round(sum/FRAIS.total*100);
+ $('#frais').innerHTML=`<h2>Frais académiques 2026-2027</h2><div class="card"><div class="mute">Classe montante · ton suivi personnel</div><div class="row"><b style="font-size:22px">${sum} $</b><span class="mute">sur ${FRAIS.total} $</span></div><div class="bar"><div style="width:${pct}%"></div></div><div class="mute">Reste à payer : ${FRAIS.total-sum} $</div></div>
+ ${FRAIS.tr.map((t,i)=>{const p=paid.includes(i),d=daysTo(t[2]);return `<div class="card"><div class="row"><div><b>${t[0]} : ${t[1]} $</b><div class="mute">Avant le ${t[3]}${!p&&d>=0?' · '+d+' jour(s)':''}</div></div><span class="tag ${p?'ok':d<0?'bad':''}">${p?'Payée':d<0?'En retard':'À payer'}</span></div><button class="btn alt" data-i="${i}" style="margin:10px 0 0">${p?'Annuler le marquage':'Marquer comme payée'}</button></div>`}).join('')}
+ <div class="card mute">Source : communiqué n° 570/2026 du Secrétariat général académique. Classes de recrutement : 350 $ en tranche unique (avant le 21 novembre 2026). Le marquage « payée » est ton propre suivi : il ne remplace pas le reçu officiel.</div>`;
+ $('#frais').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,p=us('paid',[]),k=p.indexOf(i);k<0?p.push(i):p.splice(k,1);uset('paid',p);frais()};
+}
+function inscription(){
+ const s=us('docs',[]);
+ const draw=()=>{const done=s.length,pct=Math.round(done/DOCS.length*100);
+  $('#inscription').innerHTML=`<h2>Dossier d’inscription</h2><div class="card"><div class="row"><b>${done} / ${DOCS.length} pièces prêtes</b><span class="mute">${pct} %</span></div><div class="bar"><div style="width:${pct}%"></div></div><div class="mute">${done===DOCS.length?'Dossier complet. Dépose-le selon la procédure officielle.':'Coche chaque pièce quand elle est prête.'}</div></div>
+  <div class="card">${DOCS.map((d,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"${s.includes(i)?' checked':''}><span>${d}</span></label>`).join('')}</div>
+  <div class="card mute">Cette liste est indicative. La procédure et les pièces officielles sont à confirmer sur la page Inscription du site de l’UNIKIN.</div>`;
+  document.querySelectorAll('#inscription input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i,k=s.indexOf(i);k<0?s.push(i):s.splice(k,1);uset('docs',s);draw()})};
+ draw();
+}
+function resultats(){$('#resultats').innerHTML=`<h2>Résultats académiques</h2><div class="card lock"><i>🔒</i><h3>Bientôt disponible</h3><p class="mute">La consultation des résultats demande l’autorisation de la Faculté et une protection stricte des données. Elle est prévue pour une version ultérieure.</p></div>`}
+const QS=[['Quelles informations consultes-tu le plus ?',['Horaires','Cours','Annonces','Frais','Inscription']],['Comment les obtiens-tu aujourd’hui ?',['Groupe de communication','Camarades','Affichage','Autorités académiques']]];
+function enquete(){
+ const all=us('survey',[]);
+ $('#enquete').innerHTML=`<h2>Donne ton avis</h2><div class="card mute">Tes réponses aident à choisir les rubriques prioritaires. Elles restent sur cet appareil.</div>
+ <div class="card">${QS.map((q,i)=>`<b>${q[0]}</b><select id="s${i}">${q[1].map(o=>`<option>${o}</option>`).join('')}</select>`).join('')}
+ <b>Une suggestion ?</b><textarea id="s2" rows="3" placeholder="Écris librement"></textarea><button class="btn" id="send">Envoyer ma réponse</button></div>
+ <div class="card row"><span><b>${all.length}</b> réponse(s)</span><button class="chip" id="exp">Copier</button></div>`;
+ $('#send').onclick=()=>{all.push({promo:U.promo,info:$('#s0').value,canal:$('#s1').value,suggestion:$('#s2').value.trim()});uset('survey',all);toast('Merci pour ta réponse !');enquete()};
+ $('#exp').onclick=async()=>{try{await navigator.clipboard.writeText(all.length?JSON.stringify(all,null,1):'Aucune réponse');toast('Copié')}catch(e){toast('Copie impossible')}};
+}
+function isDark(){const r=document.documentElement;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches)}
+function profil(){
+ $('#profil').innerHTML=`<h2>Mon profil</h2><div class="card" style="text-align:center"><div class="av big" id="pav" style="margin:0 auto 10px"></div><b style="font-size:18px">${esc(U.nom)} ${esc(U.post)} ${esc(U.pre)}</b><div class="mute">${esc(U.email)}</div><div class="mute" style="margin-top:6px">${esc(U.promo)}<br>Faculté des Sciences économiques et de gestion<br>Université de Kinshasa (UNIKIN)</div><input type="file" id="ph" accept="image/*" hidden><button class="btn alt" id="phb" style="margin-top:12px">${U.photo?'Changer ma photo':'Ajouter ma photo'}</button></div>
+ <div class="card row"><span>Mode sombre</span><button class="chip${isDark()?' on':''}" id="t2">${isDark()?'Activé':'Désactivé'}</button></div>
+ <button class="btn alt" id="out">Se déconnecter</button><button class="btn del" id="del">Supprimer mon compte</button>
+ <p class="mute">Prototype réalisé dans le cadre du cours de Gestion de projet. Il ne remplace pas les systèmes officiels de la Faculté.</p>`;
+ avatar($('#pav'));
+ $('#phb').onclick=()=>$('#ph').click();
+ $('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,256,256);U.photo=c.toDataURL('image/jpeg',.8);const a=users();a[U.email]=U;store.set('users',a);avatar($('#hav'));profil();toast('Photo enregistrée')};i.src=r.result};r.readAsDataURL(f)};
+ $('#t2').onclick=()=>{const r=document.documentElement;r.dataset.theme=isDark()?'light':'dark';store.set('theme',r.dataset.theme);profil()};
+ $('#out').onclick=()=>{store.del('session');U=null;location.hash='';showAuth('login')};
+ $('#del').onclick=()=>{if(!confirm('Supprimer définitivement ton compte et tes données sur cet appareil ?'))return;const a=users();delete a[U.email];store.set('users',a);['read','paid','docs','survey'].forEach(k=>store.del('u_'+U.email+'_'+k));store.del('session');U=null;location.hash='';showAuth('register')};
+}
+const R={accueil,horaires,cours,annonces,frais,inscription,resultats,enquete,profil};
+function route(){
+ if(!U)return;
+ let h=(location.hash||'#accueil').slice(1);if(!R[h])h='accueil';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===h));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===h));
+ R[h]();window.scrollTo(0,0);
+}
+const th=store.get('theme',null);if(th)document.documentElement.dataset.theme=th;
+addEventListener('hashchange',route);
+const ses=store.get('session',null),all0=users();
+if(ses&&all0[ses]){U=all0[ses];start()}else showAuth(Object.keys(all0).length?'login':'register');
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
