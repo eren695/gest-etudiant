@@ -70,6 +70,7 @@ nav button.on{color:var(--brand);font-weight:800;background:var(--brand2)}
 #auth.on{display:block}#auth .box{max-width:440px;margin:auto}
 #auth h1{font-size:26px;margin:10px 0 4px;font-weight:800}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:6px}
+summary{cursor:pointer;padding:2px 0}details[open] summary{margin-bottom:10px}#viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:40;overflow:auto;display:none}#viewer.on{display:block}#viewer img{width:100%;display:block;margin:auto}#viewer img.z{width:260%;max-width:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -80,6 +81,7 @@ nav button.on{color:var(--brand);font-weight:800;background:var(--brand2)}
 <section class="view" id="accueil"></section><section class="view" id="horaires"></section><section class="view" id="cours"></section><section class="view" id="annonces"></section><section class="view" id="frais"></section><section class="view" id="inscription"></section><section class="view" id="resultats"></section><section class="view" id="enquete"></section><section class="view" id="gestion"></section><section class="view" id="profil"></section>
 </main>
 <nav id="nav"></nav>
+<div id="viewer"></div>
 <div class="toast" id="toast"></div>
 <script type="module">
 /* ====== CONFIGURATION FIREBASE : colle ici les valeurs de ton projet (voir le guide) ====== */
@@ -114,11 +116,13 @@ const guard=async f=>{try{await f();return true}catch(e){toast('Action refusée 
 
 /* ---------- Données dérivées ---------- */
 function timetables(){
- const m={};DATA.horaires.forEach(h=>{(m[h.titre]=m[h.titre]||[]).push(h)});
+ const m={};DATA.horaires.forEach(h=>{if(!h.image)(m[h.titre]=m[h.titre]||[]).push(h)});
  const keys=Object.keys(m).sort((a,b)=>Math.max(...m[b].map(x=>ts(x.createdAt)))-Math.max(...m[a].map(x=>ts(x.createdAt))));
  keys.forEach(k=>m[k].sort((a,b)=>ORD.indexOf(a.jour)*10000+parseInt(String(a.debut).replace(':',''))-ORD.indexOf(b.jour)*10000-parseInt(String(b.debut).replace(':',''))));
  return {m,keys};
 }
+const photos=()=>DATA.horaires.filter(h=>h.image).sort((a,b)=>ts(b.createdAt)-ts(a.createdAt));
+function openViewer(src){const v=$('#viewer');v.innerHTML=`<button class="chip" id="vc" style="position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:41">Fermer</button><img src="${src}" alt="Horaire">`;v.classList.add('on');$('#vc').onclick=()=>v.classList.remove('on');v.querySelector('img').onclick=e=>e.target.classList.toggle('z')}
 function frais(){
  const m={};DATA.frais.forEach(f=>{(m[f.annee]=m[f.annee]||[]).push(f)});
  const ys=Object.keys(m).sort().reverse();ys.forEach(y=>m[y].sort((a,b)=>a.echeance<b.echeance?-1:1));
@@ -188,7 +192,7 @@ function accueil(){
  const {m,keys}=timetables(),t0=keys[0],j=JOURS[new Date().getDay()],list=t0?m[t0].filter(s=>s.jour===j):[];
  const unread=DATA.annonces.filter(a=>!readList().includes(a.id)).length;
  const F=frais(),y=F.ys[0],paid=U.paid||[],nx=y?F.m[y].find(f=>!paid.includes(f.id)):null;
- const tiles=[['horaires','🗓️','Horaires',t0?'À jour':'Aucun horaire'],['cours','📚','Cours',t0?'Selon l’horaire':'—'],['annonces','📣','Annonces',unread+' nouvelle(s)'],['frais','💳','Frais',y?'Année '+y:'Aucun frais publié'],['inscription','📝','Inscription','Pièces à préparer'],['resultats','🎓','Résultats','Version ultérieure'],['enquete','🗣️','Donner mon avis','Aide le projet'],['profil','👤','Mon profil','Compte et photo']];
+ const tiles=[['horaires','🗓️','Horaires',t0?'À jour':(photos().length?'Photo disponible':'Aucun horaire')],['cours','📚','Cours',t0?'Selon l’horaire':'—'],['annonces','📣','Annonces',unread+' nouvelle(s)'],['frais','💳','Frais',y?'Année '+y:'Aucun frais publié'],['inscription','📝','Inscription','Pièces à préparer'],['resultats','🎓','Résultats','Version ultérieure'],['enquete','🗣️','Donner mon avis','Aide le projet'],['profil','👤','Mon profil','Compte et photo']];
  if(isCp())tiles.unshift(['gestion','🛠️','Gestion','Publier pour la promotion']);
  const dd=nx?daysTo(nx.echeance):0;
  $('#accueil').innerHTML=`<p style="margin:6px 0 10px"><b>Bonjour ${esc(U.pre||U.nom)}</b> <span class="mute">· ${esc(U.promo)}</span></p>
@@ -198,12 +202,15 @@ function accueil(){
  $('#accueil').onclick=e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go};
 }
 function horaires(){
- const {m,keys}=timetables();if(!keys.length){$('#horaires').innerHTML='<h2>Horaires</h2><div class="card mute">Aucun horaire publié pour ta promotion pour l’instant. Il apparaîtra ici dès que le chef de promotion le publiera.</div>';return}
+ const {m,keys}=timetables(),P=photos();
+ if(!keys.length&&!P.length){$('#horaires').innerHTML='<h2>Horaires</h2><div class="card mute">Aucun horaire publié pour ta promotion pour l’instant. Il apparaîtra ici dès que le chef de promotion le publiera.</div>';return}
  if(!keys.includes(selT))selT=keys[0];
- const days=ORD.filter(d=>m[selT].some(s=>s.jour===d));
- $('#horaires').innerHTML=`<h2>Horaires</h2>${keys.length>1?`<div class="chips">${keys.map(k=>`<button class="chip${k===selT?' on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>`:''}<div class="card mute">${esc(selT)}</div>`+
- days.map(d=>`<div class="day">${d}${d===JOURS[new Date().getDay()]?' <span class="tag">Aujourd’hui</span>':''}</div><div class="card">${m[selT].filter(s=>s.jour===d).map(c=>`<div class="slot"><div class="t">${hh(c.debut)} – ${hh(c.fin)}</div><div><b>${esc(c.cours)}</b><div class="mute">${esc(c.enseignant||'')}${c.local?' · '+esc(c.local):''}</div></div></div>`).join('')}</div>`).join('');
- $('#horaires').onclick=e=>{const c=e.target.closest('.chip');if(c){selT=c.dataset.k;horaires()}};
+ const days=keys.length?ORD.filter(d=>m[selT].some(s=>s.jour===d)):[];
+ $('#horaires').innerHTML=`<h2>Horaires</h2>`+
+ (P.length?P.map(p=>`<div class="card"><div class="row"><b>${esc(p.titre)}</b><span class="mute">${fmt(ts(p.createdAt))}</span></div><div class="mute">Appuie sur l’image pour l’agrandir</div><img data-ph="${p.id}" src="${p.image}" alt="Horaire ${esc(p.titre)}" style="width:100%;border-radius:12px;margin-top:8px"></div>`).join(''):'')+
+ (keys.length?(keys.length>1?`<div class="chips">${keys.map(k=>`<button class="chip${k===selT?' on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>`:'')+`<div class="card mute">${esc(selT)}</div>`+
+ days.map(d=>`<div class="day">${d}${d===JOURS[new Date().getDay()]?' <span class="tag">Aujourd’hui</span>':''}</div><div class="card">${m[selT].filter(s=>s.jour===d).map(c=>`<div class="slot"><div class="t">${hh(c.debut)} – ${hh(c.fin)}</div><div><b>${esc(c.cours)}</b><div class="mute">${esc(c.enseignant||'')}${c.local?' · '+esc(c.local):''}</div></div></div>`).join('')}</div>`).join(''):'');
+ $('#horaires').onclick=e=>{const c=e.target.closest('.chip');if(c){selT=c.dataset.k;horaires();return}const p=e.target.closest('[data-ph]');if(p)openViewer(p.src)};
 }
 function cours(){
  const {m,keys}=timetables(),L=[],seen={};
@@ -249,6 +256,25 @@ function enquete(){
 }
 
 /* ---------- Gestion (chef de promotion) ---------- */
+function HBLOCKS(T){
+ const days=ORD.map((d,i)=>`<div class="day">${d}</div>`+['m','a'].map(p=>`<div class="mute">${p==='m'?'Matin':'Après-midi'}</div><input type="text" id="g${i}${p}c" placeholder="Cours (ou TPE)"><div class="row"><input type="text" id="g${i}${p}e" placeholder="Enseignant"><input type="text" id="g${i}${p}l" placeholder="Local"></div>`).join('')).join('');
+ const P=photos();
+ return `<details class="card"><summary><b>🗓️ Horaire complet (tableau)</b></summary><div class="mute" style="margin-bottom:8px">Remplis les cours de la semaine, comme sur l’affiche de la Faculté, puis publie tout d’un coup. Laisse vide un créneau sans cours.</div>${selCible('gcb')}<label class="f">Titre de l’horaire</label><input type="text" id="gt" value="${esc(T)}" placeholder="3e semestre · 26 oct. 2026 – 26 janv. 2027"><div class="row"><div style="flex:1"><label class="f">Matin : début</label><input type="time" id="gm1" value="08:00"></div><div style="flex:1"><label class="f">Matin : fin</label><input type="time" id="gm2" value="12:00"></div></div><div class="row"><div style="flex:1"><label class="f">Après-midi : début</label><input type="time" id="ga1" value="14:00"></div><div style="flex:1"><label class="f">Après-midi : fin</label><input type="time" id="ga2" value="17:00"></div></div>${days}<button class="btn" id="pg" style="margin-top:12px">Publier l’horaire complet</button>${T?'<button class="btn del" id="dall">Supprimer tout l’horaire « '+esc(T)+' »</button>':''}</details>
+ <details class="card"><summary><b>📋 Coller l’horaire (texte)</b></summary><div class="mute" style="margin-bottom:8px">Une ligne par créneau, séparée par des barres : Jour heure-heure | Cours | Enseignant | Local. Enseignant et local sont facultatifs.</div>${selCible('tcb')}<label class="f">Titre de l’horaire</label><input type="text" id="tt" value="${esc(T)}"><textarea id="ti" rows="8" placeholder="Lundi 08:00-12:00 | TPE&#10;Lundi 14:00-17:00 | Comptabilité de société | Prof. Lukuitshi | Local 30"></textarea><div class="mute" id="tp"></div><button class="btn alt" id="tv">Vérifier</button><button class="btn" id="tpb">Publier ces créneaux</button></details>
+ <details class="card"><summary><b>📷 Horaire en photo</b></summary><div class="mute" style="margin-bottom:8px">Les étudiants voient la photo et peuvent l’agrandir. Pour un PDF, fais une capture d’écran de chaque page.</div>${selCible('pcb')}<label class="f">Titre</label><input type="text" id="pt" placeholder="Horaire du 3e semestre"><input type="file" id="pf" accept="image/*"><button class="btn" id="pp">Publier la photo</button>${P.map(p=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="mute">${esc(p.titre)}</span><button class="sm" data-del="horaires:${p.id}">Supprimer</button></div>`).join('')}</details>`;
+}
+function parseH(t){const rows=[],errs=[],z=n=>String(n).padStart(2,'0');t.split('\n').forEach((ln,i)=>{ln=ln.trim();if(!ln)return;const p=ln.split('|').map(x=>x.trim()),m=p[0].match(/^([A-Za-zÀ-ÿ]+)\s+(\d{1,2})\s*[h:]\s*(\d{2})\s*[-–à]\s*(\d{1,2})\s*[h:]\s*(\d{2})$/),j=m&&ORD.find(d=>d.toLowerCase()===m[1].toLowerCase());if(!m||!j||!p[1]){errs.push(i+1);return}rows.push({jour:j,debut:z(m[2])+':'+m[3],fin:z(m[4])+':'+m[5],cours:p[1],enseignant:p[2]||'',local:p[3]||''})});return{rows,errs}}
+function shrink(file){return new Promise((ok,ko)=>{const r=new FileReader();r.onerror=ko;r.onload=()=>{const i=new Image();i.onerror=ko;i.onload=()=>{for(const [w,q] of [[1600,.72],[1400,.6],[1200,.5],[1000,.4]]){const k=Math.min(1,w/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<850000)return ok(d)}ko(new Error('big'))};i.src=r.result};r.readAsDataURL(file)})}
+function hHandlers(g){
+ const pub=(rows,titre,promo)=>guard(async()=>{const b=writeBatch(db),now=serverTimestamp();rows.forEach(r=>b.set(doc(collection(db,'horaires')),{promo,titre,...r,createdAt:now}));await b.commit()});
+ $('#pg').onclick=async()=>{const rows=[];ORD.forEach((d,i)=>['m','a'].forEach(p=>{const c=g(`g${i}${p}c`);if(c)rows.push({jour:d,debut:g(p==='m'?'gm1':'ga1'),fin:g(p==='m'?'gm2':'ga2'),cours:c,enseignant:g(`g${i}${p}e`),local:g(`g${i}${p}l`)})}));
+  if(!g('gt'))return toast('Le titre est obligatoire');if(!rows.length)return toast('Aucun cours rempli');
+  if(confirm('Publier '+rows.length+' créneaux pour les étudiants ?')&&await pub(rows,g('gt'),g('gcb')))toast('Horaire publié')};
+ const da=$('#dall');if(da)da.onclick=async()=>{const T=timetables().keys[0];if(!T||!confirm('Supprimer tout l’horaire « '+T+' » pour tous les étudiants ?'))return;const L=timetables().m[T];if(await guard(async()=>{const b=writeBatch(db);L.forEach(s=>b.delete(doc(db,'horaires',s.id)));await b.commit()}))toast('Horaire supprimé')};
+ $('#tv').onclick=()=>{const r=parseH($('#ti').value);$('#tp').textContent=r.rows.length+' créneau(x) reconnu(s)'+(r.errs.length?' · lignes à corriger : '+r.errs.join(', '):'')};
+ $('#tpb').onclick=async()=>{const r=parseH($('#ti').value);if(!g('tt'))return toast('Le titre est obligatoire');if(!r.rows.length)return toast('Aucun créneau reconnu');if(r.errs.length)return toast('Corrige les lignes : '+r.errs.join(', '));if(confirm('Publier '+r.rows.length+' créneaux ?')&&await pub(r.rows,g('tt'),g('tcb')))toast('Horaire publié')};
+ $('#pp').onclick=async()=>{const f=$('#pf').files[0];if(!f)return toast('Choisis une image');if(!g('pt'))return toast('Le titre est obligatoire');let d;try{d=await shrink(f)}catch(e){return toast('Image illisible ou trop lourde')}if(await guard(()=>addDoc(collection(db,'horaires'),{promo:g('pcb'),titre:g('pt'),image:d,createdAt:serverTimestamp()})))toast('Photo publiée')};
+}
 const selCible=id=>`<label class="f">Pour qui ?</label><select id="${id}"><option value="${esc(U.promo)}">Ma promotion (${esc(U.promo)})</option><option value="all">Toutes les promotions</option></select>`;
 function gestion(){
  if(!isCp()){location.hash='accueil';return}
@@ -256,13 +282,14 @@ function gestion(){
  $('#gestion').innerHTML=`<h2>Gestion de la promotion</h2><div class="card mute">Ce que tu publies ici apparaît chez tous les étudiants concernés. Vérifie bien avant de publier.</div>
  <div class="card"><h3>📣 Publier une annonce</h3>${selCible('acb')}<label class="f">Catégorie</label><select id="ac"><option>Cours</option><option>Finance</option><option>Administration</option><option>Autre</option></select><label class="f">Titre</label><input type="text" id="at"><label class="f">Texte</label><textarea id="ax" rows="4"></textarea><button class="btn" id="pa">Publier l’annonce</button>
  ${annSorted().slice(0,8).map(a=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="mute">${esc(a.t)}</span><button class="sm" data-del="annonces:${a.id}">Supprimer</button></div>`).join('')}</div>
- <div class="card"><h3>🗓️ Ajouter un créneau d’horaire</h3><div class="mute" style="margin-bottom:8px">Pour un nouvel horaire, change le titre (ex. « 4e semestre · du … au … »). Pour compléter l’horaire actuel, garde le même titre.</div>${selCible('hcb')}<label class="f">Titre de l’horaire</label><input type="text" id="ht" value="${esc(T)}" placeholder="3e semestre · 26 oct. 2026 – 26 janv. 2027"><label class="f">Jour</label><select id="hj">${ORD.map(d=>`<option>${d}</option>`).join('')}</select><div class="row"><div style="flex:1"><label class="f">Début</label><input type="time" id="hd" value="08:00"></div><div style="flex:1"><label class="f">Fin</label><input type="time" id="hf" value="12:00"></div></div><label class="f">Cours (ou TPE)</label><input type="text" id="hc"><label class="f">Enseignant</label><input type="text" id="he"><label class="f">Local</label><input type="text" id="hl"><button class="btn" id="ph">Ajouter le créneau</button>
+ ${HBLOCKS(T)}<div class="card"><h3>🗓️ Ajouter un seul créneau</h3><div class="mute" style="margin-bottom:8px">Pour un nouvel horaire, change le titre (ex. « 4e semestre · du … au … »). Pour compléter l’horaire actuel, garde le même titre.</div>${selCible('hcb')}<label class="f">Titre de l’horaire</label><input type="text" id="ht" value="${esc(T)}" placeholder="3e semestre · 26 oct. 2026 – 26 janv. 2027"><label class="f">Jour</label><select id="hj">${ORD.map(d=>`<option>${d}</option>`).join('')}</select><div class="row"><div style="flex:1"><label class="f">Début</label><input type="time" id="hd" value="08:00"></div><div style="flex:1"><label class="f">Fin</label><input type="time" id="hf" value="12:00"></div></div><label class="f">Cours (ou TPE)</label><input type="text" id="hc"><label class="f">Enseignant</label><input type="text" id="he"><label class="f">Local</label><input type="text" id="hl"><button class="btn" id="ph">Ajouter le créneau</button>
  ${T?`<div class="mute" style="margin:6px 0">Créneaux de « ${esc(T)} »</div>`+m[T].map(s=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="mute">${s.jour} ${hh(s.debut)} · ${esc(s.cours)}</span><button class="sm" data-del="horaires:${s.id}">Supprimer</button></div>`).join(''):''}</div>
  <div class="card"><h3>💳 Ajouter une tranche de frais</h3>${selCible('fcb')}<label class="f">Année académique</label><input type="text" id="fa" value="${esc(Y)}"><label class="f">Libellé</label><input type="text" id="fl" placeholder="1re tranche"><label class="f">Montant (USD)</label><input type="number" id="fm" min="0"><label class="f">Date limite</label><input type="date" id="fd"><button class="btn" id="pf">Ajouter la tranche</button>
  ${(F.m[Y]||[]).map(f=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="mute">${esc(f.libelle)} · ${f.montant} $ · ${fmtD(f.echeance)}</span><button class="sm" data-del="frais:${f.id}">Supprimer</button></div>`).join('')}</div>
  <div class="card"><h3>🗣️ Avis des étudiants</h3><button class="btn alt" id="av">Copier les avis reçus</button></div>
  ${!DATA.annonces.length&&!DATA.horaires.length&&!DATA.frais.length?'<div class="card"><h3>Données de départ</h3><div class="mute" style="margin-bottom:8px">Charge l’horaire L2 LMD A, les frais 2026-2027 et les premières annonces pour ta promotion.</div><button class="btn alt" id="seed">Charger les données de départ</button></div>':''}`;
  const g=id=>$('#'+id).value.trim();
+ hHandlers(g);
  $('#pa').onclick=async()=>{if(!g('at')||!g('ax'))return toast('Titre et texte obligatoires');if(await guard(()=>addDoc(collection(db,'annonces'),{promo:g('acb'),cat:g('ac'),t:g('at'),x:g('ax'),auteur:U.nom+' '+U.post,createdAt:serverTimestamp()}))){toast('Annonce publiée');$('#at').value=$('#ax').value=''}};
  $('#ph').onclick=async()=>{if(!g('ht')||!g('hc')||!g('hd')||!g('hf'))return toast('Titre, heures et cours obligatoires');if(await guard(()=>addDoc(collection(db,'horaires'),{promo:g('hcb'),titre:g('ht'),jour:g('hj'),debut:g('hd'),fin:g('hf'),cours:g('hc'),enseignant:g('he'),local:g('hl'),createdAt:serverTimestamp()}))){toast('Créneau ajouté');$('#hc').value=$('#he').value=$('#hl').value=''}};
  $('#pf').onclick=async()=>{const mt=parseFloat(g('fm'));if(!g('fl')||!(mt>=0)||!g('fd')||!g('fa'))return toast('Tous les champs sont obligatoires');if(await guard(()=>addDoc(collection(db,'frais'),{promo:g('fcb'),annee:g('fa'),libelle:g('fl'),montant:mt,echeance:g('fd'),createdAt:serverTimestamp()}))){toast('Tranche ajoutée');$('#fl').value=$('#fm').value=$('#fd').value=''}};
