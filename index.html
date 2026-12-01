@@ -26,6 +26,7 @@ header small{color:var(--mute);display:block;font-size:12px}
 main{padding:8px 16px;max-width:640px;margin:auto}
 .view{display:none}.view.on{display:block}
 h2{font-size:18px;margin:12px 0 10px;font-weight:800}
+h3{margin:4px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .today{background:var(--brand);color:#fff;border:0;padding:18px}
 :root[data-theme="dark"] .today{color:#0d1424}
@@ -40,30 +41,30 @@ h2{font-size:18px;margin:12px 0 10px;font-weight:800}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 :root[data-theme="dark"] .chip.on{color:#0d1424}
-input[type=search],input[type=text],input[type=email],input[type=password],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;margin:4px 0 10px}
+input[type=search],input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;margin:4px 0 10px}
 label.f{font-size:13px;font-weight:600}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mute{color:var(--mute);font-size:13px}
-.tag{font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--brand2);color:var(--brand)}
+.tag{font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--brand2);color:var(--brand);white-space:nowrap}
 .tag.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}.tag.bad{background:transparent;border:1px solid var(--bad);color:var(--bad)}
 .bar{height:10px;border-radius:99px;background:var(--brand2);overflow:hidden;margin:8px 0}
 .bar div{height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
-.ann{cursor:pointer}.ann.unread{border-left:4px solid var(--sun)}.ann p{margin:6px 0 0;display:none}.ann.open p{display:block}
+.ann{cursor:pointer}.ann.unread{border-left:4px solid var(--sun)}.ann p{margin:6px 0 0;display:none;white-space:pre-wrap}.ann.open p{display:block}
 .day{font-weight:800;margin:14px 0 6px}
-.slot{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.slot:first-child{border-top:0}.slot .t{width:92px;flex:none;font-weight:600;font-size:13px;color:var(--brand)}
+.slot{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.slot:first-child{border-top:0}.slot .t{width:104px;flex:none;font-weight:600;font-size:13px;color:var(--brand)}
 label.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 label.chk:first-of-type{border-top:0}
 input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--brand)}
 .btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;width:100%;margin-bottom:8px}
 :root[data-theme="dark"] .btn{color:#0d1424}
 .btn.alt{background:var(--brand2);color:var(--brand)}.btn.del{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.sm{border:1px solid var(--bad);color:var(--bad);background:transparent;border-radius:10px;padding:4px 10px;font:inherit;font-size:12px;flex:none}
 .lock{text-align:center;padding:26px 14px}.lock i{font-style:normal;font-size:34px}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-top:1px solid var(--line);text-align:left}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;padding:6px 0;border-radius:10px}
 nav button i{display:block;font-style:normal;font-size:20px}
 nav button.on{color:var(--brand);font-weight:800;background:var(--brand2)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90%;text-align:center}
 .toast.on{opacity:1}
 #auth{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 18px 30px;display:none}
 #auth.on{display:block}#auth .box{max-width:440px;margin:auto}
@@ -74,159 +75,233 @@ nav button.on{color:var(--brand);font-weight:800;background:var(--brand2)}
 </head>
 <body>
 <div id="auth"><div class="box" id="authbox"></div></div>
-<header><div><h1>GEST-ÉTUDIANT</h1><small>Faculté des Sciences économiques et de gestion · UNIKIN</small></div><button class="av" id="hav" aria-label="Mon profil"></button></header>
+<header><div><h1>GEST-ÉTUDIANT</h1><small>Espace étudiant · Faculté des Sciences économiques et de gestion · UNIKIN</small></div><button class="av" id="hav" aria-label="Mon profil"></button></header>
 <main>
-<section class="view" id="accueil"></section><section class="view" id="horaires"></section><section class="view" id="cours"></section><section class="view" id="annonces"></section><section class="view" id="frais"></section><section class="view" id="inscription"></section><section class="view" id="resultats"></section><section class="view" id="enquete"></section><section class="view" id="profil"></section>
+<section class="view" id="accueil"></section><section class="view" id="horaires"></section><section class="view" id="cours"></section><section class="view" id="annonces"></section><section class="view" id="frais"></section><section class="view" id="inscription"></section><section class="view" id="resultats"></section><section class="view" id="enquete"></section><section class="view" id="gestion"></section><section class="view" id="profil"></section>
 </main>
 <nav id="nav"></nav>
 <div class="toast" id="toast"></div>
-<script>
+<script type="module">
+/* ====== CONFIGURATION FIREBASE : colle ici les valeurs de ton projet (voir le guide) ====== */
+const CONFIG={apiKey:"AIzaSyA3Ae-zb0_PDlFQRzHflsGjxMdxmIUUSJQ",authDomain:"gest-etudiant.firebaseapp.com",projectId:"gest-etudiant",storageBucket:"gest-etudiant.firebasestorage.app",messagingSenderId:"641312339307",appId:"1:641312339307:web:08f5a30d45368fe6ae482e"};
+/* ========================================================================================= */
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{const v=localStorage.getItem('ge_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ge_'+k,JSON.stringify(v))}catch(e){toast('Stockage impossible sur cet appareil')}},del(k){try{localStorage.removeItem('ge_'+k)}catch(e){}}};
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)}
-let U=null;
-const us=(k,d)=>store.get('u_'+U.email+'_'+k,d),uset=(k,v)=>store.set('u_'+U.email+'_'+k,v);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem('ge_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ge_'+k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)}
+const th=ls.get('theme',null);if(th)document.documentElement.dataset.theme=th;
+const box=$('#authbox');
+function msg(t,s){$('#auth').classList.add('on');box.innerHTML=`<div class="av big" style="margin:auto">GE</div><h1>${t}</h1><p class="mute">${s}</p>`}
+if(CONFIG.apiKey==='COLLE_ICI'){msg('Configuration requise','Colle les clés Firebase de ton projet dans le fichier index.html (section CONFIGURATION FIREBASE), puis republie le fichier.');throw new Error('config')}
+let AP,AU,FS;
+try{
+ [AP,AU,FS]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')]);
+}catch(e){msg('Connexion requise','Ouvre l’application une première fois avec Internet pour la charger.');throw e}
+const app=AP.initializeApp(CONFIG),auth=AU.getAuth(app);
+let db;try{db=FS.initializeFirestore(app,{localCache:FS.persistentLocalCache({tabManager:FS.persistentMultipleTabManager()})})}catch(e){db=FS.getFirestore(app)}
+const {collection,doc,setDoc,updateDoc,addDoc,deleteDoc,onSnapshot,query,where,serverTimestamp,writeBatch,getDocs,arrayUnion,arrayRemove,deleteField}=FS;
 
-/* ---------- Données (sources : horaire L2 LMD A du 05/10/2026 et communiqué n° 570/2026) ---------- */
-const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-const M='08h00 – 12h00',A='14h00 – 17h00',TPE=['TPE','Travail personnel de l’étudiant',''];
-const HOR={
-Lundi:[[M,...TPE],[A,'Comptabilité de société','Prof. Lukuitshi','Local 30']],
-Mardi:[[M,'Mathématiques analyse','Prof. Ekembe','Local 24'],[A,'Analyse financière','Dr Takubila','Local 24']],
-Mercredi:[[M,...TPE],[A,'Technique d’enquête','Prof. Sinzidi','Local 30']],
-Jeudi:[[M,'Gestion des projets','Prof. Mayembe','Local 24'],[A,'Statistique inférentielle','Prof. Kankwanda (suppl. Dr Wangi)','Local 24']],
-Vendredi:[[M,...TPE],[A,'Mathématiques algèbre','Prof. Kalonda','Local 30']],
-Samedi:[[M,'Entrepreneuriat','Prof. Baende','Local 30'],[A,...TPE]]};
-const FRAIS={total:300,tr:[['1re tranche',200,'2026-12-30','30 déc. 2026'],['2e tranche',100,'2027-02-28','28 févr. 2027']]};
-const ANN=[
-{id:1,cat:'Finance',d:'Communiqué n° 570/2026',t:'Frais académiques 2026-2027 : montants et échéances',x:'Classes montantes : 300 $ en deux tranches. 1re tranche de 200 $ à payer au plus tard le 30 décembre 2026. 2e tranche de 100 $ à payer au plus tard le 28 février (le communiqué indique 2026 ; l’année exacte est à confirmer au secrétariat). Classes de recrutement : 350 $ en tranche unique, au plus tard le 21 novembre 2026.'},
-{id:2,cat:'Cours',d:'Fait le 5 octobre 2026',t:'Horaire du 3e semestre, promotion L2 LMD A',x:'Les cours se déroulent du 26 octobre 2026 au 26 janvier 2027. Matin de 8h00 à 12h00, après-midi de 14h00 à 17h00. Horaire signé par le Vice-Doyen chargé de l’Enseignement.'},
-{id:3,cat:'Finance',d:'Rappel',t:'Prépare la 1re tranche avant le 30 décembre',x:'Garde ton reçu de paiement. Tu peux marquer la tranche comme payée dans la rubrique Frais pour suivre ta situation.'},
-{id:4,cat:'Cours',d:'Rappel',t:'Les TPE ne sont pas des cours en salle',x:'Les créneaux marqués TPE (travail personnel de l’étudiant) sont prévus le lundi matin, le mercredi matin, le vendredi matin et le samedi après-midi.'}];
-const DOCS=['Fiche d’inscription remplie','Preuve de paiement de la tranche en cours','Photo d’identité','Carte d’étudiant de l’année précédente','Attestation de réussite de la promotion précédente'];
+const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],ORD=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const PROMOS=['L2 LMD/A Économie','Autre promotion'];
+let U=null,DATA={annonces:[],horaires:[],frais:[]},unsubs=[],uUnsub=null,booted=false,registering=false,selT=null;
+const ts=d=>d&&d.toMillis?d.toMillis():(d&&d.seconds?d.seconds*1000:Date.now());
+const fmt=ms=>new Date(ms).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const fmtD=s=>new Date(s+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const daysTo=s=>Math.ceil((new Date(s+'T23:59:59')-new Date())/864e5);
+const hh=s=>String(s||'').replace(':','h');
+const isCp=()=>U&&U.role==='cp';
+const guard=async f=>{try{await f();return true}catch(e){toast('Action refusée ou connexion impossible');return false}};
 
-/* ---------- Authentification locale ---------- */
-async function hash(p,s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s+p)))}}
-const users=()=>store.get('users',{});
+/* ---------- Données dérivées ---------- */
+function timetables(){
+ const m={};DATA.horaires.forEach(h=>{(m[h.titre]=m[h.titre]||[]).push(h)});
+ const keys=Object.keys(m).sort((a,b)=>Math.max(...m[b].map(x=>ts(x.createdAt)))-Math.max(...m[a].map(x=>ts(x.createdAt))));
+ keys.forEach(k=>m[k].sort((a,b)=>ORD.indexOf(a.jour)*10000+parseInt(String(a.debut).replace(':',''))-ORD.indexOf(b.jour)*10000-parseInt(String(b.debut).replace(':',''))));
+ return {m,keys};
+}
+function frais(){
+ const m={};DATA.frais.forEach(f=>{(m[f.annee]=m[f.annee]||[]).push(f)});
+ const ys=Object.keys(m).sort().reverse();ys.forEach(y=>m[y].sort((a,b)=>a.echeance<b.echeance?-1:1));
+ return {m,ys};
+}
+const annSorted=()=>[...DATA.annonces].sort((a,b)=>ts(b.createdAt)-ts(a.createdAt));
+const readList=()=>ls.get('read_'+U.uid,[]);
+
+/* ---------- Authentification ---------- */
+const AERR={'auth/email-already-in-use':'Un compte existe déjà avec cet e-mail.','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.','auth/weak-password':'Mot de passe trop faible (6 caractères minimum).','auth/invalid-email':'Adresse e-mail invalide.','auth/network-request-failed':'Pas de connexion Internet.','auth/too-many-requests':'Trop d’essais. Réessaie plus tard.'};
 function showAuth(mode){
  $('#auth').classList.add('on');
  const reg=mode==='register';
- $('#authbox').innerHTML=`<div class="av big" style="margin:auto">GE</div><h1>${reg?'Créer mon compte':'Connexion'}</h1><p class="mute">${reg?'Renseigne tes informations pour accéder à ton espace étudiant.':'Content de te revoir. Connecte-toi pour continuer.'}</p>
- ${reg?`<label class="f">Nom</label><input type="text" id="nom" autocomplete="family-name"><label class="f">Post-nom</label><input type="text" id="post"><label class="f">Prénom</label><input type="text" id="pre" autocomplete="given-name"><label class="f">Promotion</label><select id="promo"><option>L2 LMD/A Économie</option><option>Autre promotion</option></select>`:''}
+ box.innerHTML=`<div class="av big" style="margin:auto">GE</div><h1>${reg?'Créer mon compte':'Connexion'}</h1><p class="mute">${reg?'Renseigne tes informations pour accéder à ton espace étudiant.':'Connecte-toi pour voir les dernières informations de ta promotion.'}</p>
+ ${reg?`<label class="f">Nom</label><input type="text" id="nom" autocomplete="family-name"><label class="f">Post-nom</label><input type="text" id="post"><label class="f">Prénom</label><input type="text" id="pre" autocomplete="given-name"><label class="f">Promotion</label><select id="promo">${PROMOS.map(p=>`<option>${p}</option>`).join('')}</select>`:''}
  <label class="f">Adresse e-mail</label><input type="email" id="em" autocomplete="email"><label class="f">Mot de passe${reg?' (6 caractères minimum)':''}</label><input type="password" id="pw" autocomplete="${reg?'new-password':'current-password'}">
- <div class="err" id="err"></div><button class="btn" id="go">${reg?'Créer mon compte':'Se connecter'}</button><button class="btn alt" id="sw">${reg?'J’ai déjà un compte':'Créer un compte'}</button>
- ${reg?'<p class="mute">Prototype : le compte est enregistré sur cet appareil uniquement. Une version officielle utiliserait un serveur sécurisé.</p>':''}`;
+ <div class="err" id="err"></div><button class="btn" id="go">${reg?'Créer mon compte':'Se connecter'}</button>${reg?'':'<button class="btn alt" id="fg">Mot de passe oublié</button>'}<button class="btn alt" id="sw">${reg?'J’ai déjà un compte':'Créer un compte'}</button>`;
+ const err=m=>$('#err').textContent=m,btn=$('#go');
  $('#sw').onclick=()=>showAuth(reg?'login':'register');
- $('#go').onclick=async()=>{
-  const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,err=m=>$('#err').textContent=m;
+ if(!reg)$('#fg').onclick=async()=>{const em=$('#em').value.trim();if(!em)return err('Entre ton e-mail puis appuie à nouveau.');try{await AU.sendPasswordResetEmail(auth,em);err('');toast('E-mail de réinitialisation envoyé')}catch(e){err(AERR[e.code]||'Envoi impossible.')}};
+ btn.onclick=async()=>{
+  const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value;err('');
   if(!/^\S+@\S+\.\S+$/.test(em))return err('Entre une adresse e-mail valide.');
   if(pw.length<6)return err('Le mot de passe doit avoir au moins 6 caractères.');
-  const all=users();
-  if(reg){
-   const nom=$('#nom').value.trim(),post=$('#post').value.trim(),pre=$('#pre').value.trim();
-   if(!nom||!post)return err('Le nom et le post-nom sont obligatoires.');
-   if(all[em])return err('Un compte existe déjà avec cet e-mail. Connecte-toi.');
-   const salt=Math.random().toString(36).slice(2);
-   all[em]={email:em,nom,post,pre,promo:$('#promo').value,salt,h:await hash(pw,salt),photo:''};
-   store.set('users',all);store.set('session',em);U=all[em];start();toast('Compte créé. Bienvenue !');
-  }else{
-   const u=all[em];if(!u||u.h!==await hash(pw,u.salt))return err('E-mail ou mot de passe incorrect.');
-   store.set('session',em);U=u;start();
-  }};
+  btn.disabled=true;
+  try{
+   if(reg){
+    const nom=$('#nom').value.trim(),post=$('#post').value.trim(),pre=$('#pre').value.trim();
+    if(!nom||!post){btn.disabled=false;return err('Le nom et le post-nom sont obligatoires.')}
+    registering=true;
+    const c=await AU.createUserWithEmailAndPassword(auth,em,pw);
+    try{await setDoc(doc(db,'users',c.user.uid),{nom,post,pre,promo:$('#promo').value,role:'student',photo:'',paid:[],createdAt:serverTimestamp()})}
+    catch(e){await AU.deleteUser(c.user).catch(()=>{});registering=false;throw e}
+    registering=false;boot(c.user);toast('Compte créé. Bienvenue !');
+   }else await AU.signInWithEmailAndPassword(auth,em,pw);
+  }catch(e){registering=false;err(AERR[e.code]||'Une erreur est survenue. Réessaie.')}
+  btn.disabled=false;
+ };
 }
-function avatar(el,big){el.innerHTML=U.photo?`<img src="${U.photo}" alt="">`:esc((U.nom[0]||'')+(U.post[0]||'')).toUpperCase()}
+function avatar(el){el.innerHTML=U.photo?`<img src="${U.photo}" alt="">`:esc(((U.nom||' ')[0]+(U.post||' ')[0]).trim()).toUpperCase()}
+function cleanup(){unsubs.forEach(f=>f());unsubs=[];if(uUnsub)uUnsub();uUnsub=null;booted=false;U=null;DATA={annonces:[],horaires:[],frais:[]}}
+function listen(){
+ ['annonces','horaires','frais'].forEach(col=>{
+  unsubs.push(onSnapshot(query(collection(db,col),where('promo','in',[U.promo,'all'])),s=>{DATA[col]=s.docs.map(d=>({id:d.id,...d.data()}));rerender()},()=>toast('Mise à jour impossible pour le moment')));
+ });
+}
+function boot(user){
+ cleanup();
+ uUnsub=onSnapshot(doc(db,'users',user.uid),snap=>{
+  if(!snap.exists()){toast('Profil introuvable');AU.signOut(auth);return}
+  U={uid:user.uid,email:user.email,...snap.data()};
+  if(!booted){booted=true;listen();start()}else{avatar($('#hav'));rerender()}
+ },()=>toast('Connexion impossible'));
+}
 function start(){$('#auth').classList.remove('on');avatar($('#hav'));if(!location.hash||location.hash==='#')location.hash='accueil';route()}
+AU.onAuthStateChanged(auth,u=>{if(registering)return;if(u)boot(u);else{cleanup();showAuth('login')}});
 
 /* ---------- Navigation ---------- */
 const VIEWS=[['accueil','🏠','Accueil'],['horaires','🗓️','Horaires'],['annonces','📣','Annonces'],['frais','💳','Frais'],['profil','👤','Profil']];
 $('#nav').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}"><i>${v[1]}</i>${v[2]}</button>`).join('');
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v};
 $('#hav').onclick=()=>location.hash='profil';
-const daysTo=s=>Math.ceil((new Date(s+'T23:59:59')-new Date())/864e5);
+const curView=()=>{const h=(location.hash||'#accueil').slice(1);return R[h]?h:'accueil'};
+function rerender(){if(!U)return;const h=curView();if(h==='enquete'||h==='inscription'||h==='resultats')return;if(h==='gestion'&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;R[h]()}
 
 function accueil(){
- const j=JOURS[new Date().getDay()],list=HOR[j]||[];
- const n=ANN.filter(a=>!us('read',[]).includes(a.id)).length;
- const paid=us('paid',[]),sum=FRAIS.tr.reduce((s,t,i)=>s+(paid.includes(i)?t[1]:0),0);
- const nx=FRAIS.tr.findIndex((t,i)=>!paid.includes(i)),t=FRAIS.tr[nx];
- const tiles=[['horaires','🗓️','Horaires','Semaine complète'],['cours','📚','Cours','6 cours + TPE'],['annonces','📣','Annonces',n+' non lue(s)'],['frais','💳','Frais','Payé : '+Math.round(sum/FRAIS.total*100)+' %'],['inscription','📝','Inscription','Pièces à préparer'],['resultats','🎓','Résultats','Version ultérieure'],['enquete','🗣️','Donner mon avis','Aide le projet'],['profil','👤','Mon profil','Compte et photo']];
- const dd=t?daysTo(t[2]):0;
+ const {m,keys}=timetables(),t0=keys[0],j=JOURS[new Date().getDay()],list=t0?m[t0].filter(s=>s.jour===j):[];
+ const unread=DATA.annonces.filter(a=>!readList().includes(a.id)).length;
+ const F=frais(),y=F.ys[0],paid=U.paid||[],nx=y?F.m[y].find(f=>!paid.includes(f.id)):null;
+ const tiles=[['horaires','🗓️','Horaires',t0?'À jour':'Aucun horaire'],['cours','📚','Cours',t0?'Selon l’horaire':'—'],['annonces','📣','Annonces',unread+' nouvelle(s)'],['frais','💳','Frais',y?'Année '+y:'Aucun frais publié'],['inscription','📝','Inscription','Pièces à préparer'],['resultats','🎓','Résultats','Version ultérieure'],['enquete','🗣️','Donner mon avis','Aide le projet'],['profil','👤','Mon profil','Compte et photo']];
+ if(isCp())tiles.unshift(['gestion','🛠️','Gestion','Publier pour la promotion']);
+ const dd=nx?daysTo(nx.echeance):0;
  $('#accueil').innerHTML=`<p style="margin:6px 0 10px"><b>Bonjour ${esc(U.pre||U.nom)}</b> <span class="mute">· ${esc(U.promo)}</span></p>
- <div class="card today"><h3>Aujourd’hui</h3><div class="big">${j}</div>${list.length?'<ul>'+list.map(c=>`<li><span>${esc(c[1])}</span><span>${c[0].split(' – ')[0]}${c[3]?' · '+c[3]:''}</span></li>`).join('')+'</ul>':'<div>Pas de cours aujourd’hui.</div>'}</div>
- ${t?`<div class="card row"><div><b>${t[0]} : ${t[1]} $</b><div class="mute">À payer avant le ${t[3]}</div></div><span class="tag ${dd<0?'bad':''}">${dd<0?'Échéance passée':dd+' jour(s)'}</span></div>`:'<div class="card"><b>Frais réglés</b><div class="mute">Toutes les tranches sont marquées comme payées.</div></div>'}
+ <div class="card today"><h3>Aujourd’hui</h3><div class="big">${j}</div>${list.length?'<ul>'+list.map(c=>`<li><span>${esc(c.cours)}</span><span>${hh(c.debut)}${c.local?' · '+esc(c.local):''}</span></li>`).join('')+'</ul>':`<div>${t0?'Pas de cours aujourd’hui.':'Aucun horaire publié pour l’instant.'}</div>`}</div>
+ ${nx?`<div class="card row"><div><b>${esc(nx.libelle)} : ${nx.montant} $</b><div class="mute">À payer avant le ${fmtD(nx.echeance)}</div></div><span class="tag ${dd<0?'bad':''}">${dd<0?'Échéance passée':dd+' jour(s)'}</span></div>`:''}
  <h2>Rubriques</h2><div class="grid">${tiles.map(t=>`<button class="tile" data-go="${t[0]}"><i>${t[1]}</i><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>`;
  $('#accueil').onclick=e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go};
 }
 function horaires(){
- $('#horaires').innerHTML=`<h2>Horaire du 3e semestre</h2><div class="card mute">Promotion L2 LMD A · du 26 octobre 2026 au 26 janvier 2027 · pause entre 12h00 et 14h00</div>`+Object.keys(HOR).map(d=>`<div class="day">${d}${d===JOURS[new Date().getDay()]?' <span class="tag">Aujourd’hui</span>':''}</div><div class="card">${HOR[d].map(c=>`<div class="slot"><div class="t">${c[0]}</div><div><b>${esc(c[1])}</b><div class="mute">${esc(c[2])}${c[3]?' · '+c[3]:''}</div></div></div>`).join('')}</div>`).join('');
+ const {m,keys}=timetables();if(!keys.length){$('#horaires').innerHTML='<h2>Horaires</h2><div class="card mute">Aucun horaire publié pour ta promotion pour l’instant. Il apparaîtra ici dès que le chef de promotion le publiera.</div>';return}
+ if(!keys.includes(selT))selT=keys[0];
+ const days=ORD.filter(d=>m[selT].some(s=>s.jour===d));
+ $('#horaires').innerHTML=`<h2>Horaires</h2>${keys.length>1?`<div class="chips">${keys.map(k=>`<button class="chip${k===selT?' on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>`:''}<div class="card mute">${esc(selT)}</div>`+
+ days.map(d=>`<div class="day">${d}${d===JOURS[new Date().getDay()]?' <span class="tag">Aujourd’hui</span>':''}</div><div class="card">${m[selT].filter(s=>s.jour===d).map(c=>`<div class="slot"><div class="t">${hh(c.debut)} – ${hh(c.fin)}</div><div><b>${esc(c.cours)}</b><div class="mute">${esc(c.enseignant||'')}${c.local?' · '+esc(c.local):''}</div></div></div>`).join('')}</div>`).join('');
+ $('#horaires').onclick=e=>{const c=e.target.closest('.chip');if(c){selT=c.dataset.k;horaires()}};
 }
 function cours(){
- const L=[];Object.keys(HOR).forEach(d=>HOR[d].forEach(c=>{if(c[1]!=='TPE')L.push([c[1],c[2],c[3],d])}));
- $('#cours').innerHTML=`<h2>Cours de la L2 LMD A</h2><input type="search" id="q" placeholder="Rechercher un cours ou un enseignant"><div id="cl"></div><div class="card mute">TPE = travail personnel de l’étudiant (4 créneaux par semaine).</div>`;
- const draw=()=>{const q=$('#q').value.toLowerCase();const r=L.filter(c=>(c[0]+c[1]).toLowerCase().includes(q));$('#cl').innerHTML=r.length?r.map(c=>`<div class="card"><b>${esc(c[0])}</b><div class="mute">${esc(c[1])}</div><div class="row" style="margin-top:6px"><span class="tag">${c[3]}</span><span class="mute">${c[2]}</span></div></div>`).join(''):'<p class="mute">Aucun cours ne correspond. Essaie un autre mot.</p>'};
+ const {m,keys}=timetables(),L=[],seen={};
+ if(keys[0])m[keys[0]].forEach(s=>{if(!/^tpe/i.test(s.cours)&&!seen[s.cours]){seen[s.cours]=1;L.push(s)}});
+ $('#cours').innerHTML=`<h2>Cours</h2><input type="search" id="q" placeholder="Rechercher un cours ou un enseignant"><div id="cl"></div>`;
+ const draw=()=>{const q=$('#q').value.toLowerCase();const r=L.filter(c=>(c.cours+(c.enseignant||'')).toLowerCase().includes(q));$('#cl').innerHTML=r.length?r.map(c=>`<div class="card"><b>${esc(c.cours)}</b><div class="mute">${esc(c.enseignant||'')}</div><div class="row" style="margin-top:6px"><span class="tag">${c.jour}</span><span class="mute">${esc(c.local||'')}</span></div></div>`).join(''):'<p class="mute">Aucun cours à afficher.</p>'};
  $('#q').oninput=draw;draw();
 }
 let filt='Toutes';
 function annonces(){
- const read=us('read',[]),cats=['Toutes','Finance','Cours'];
+ const read=readList(),cats=['Toutes','Finance','Cours','Administration','Autre'];
+ const L=annSorted().filter(a=>filt==='Toutes'||a.cat===filt);
  $('#annonces').innerHTML=`<h2>Annonces</h2><div class="chips">${cats.map(c=>`<button class="chip${c===filt?' on':''}" data-c="${c}">${c}</button>`).join('')}</div>`+
- ANN.filter(a=>filt==='Toutes'||a.cat===filt).map(a=>`<div class="card ann${read.includes(a.id)?'':' unread'}" data-id="${a.id}"><div class="row"><span class="tag">${a.cat}</span><span class="mute">${a.d}</span></div><b>${a.t}</b><p>${a.x}</p></div>`).join('');
+ (L.length?L.map(a=>`<div class="card ann${read.includes(a.id)?'':' unread'}" data-id="${a.id}"><div class="row"><span class="tag">${esc(a.cat)}</span><span class="mute">${esc(a.dateLabel||fmt(ts(a.createdAt)))}</span></div><b>${esc(a.t)}</b><p>${esc(a.x)}</p></div>`).join(''):'<div class="card mute">Aucune annonce pour le moment.</div>');
  $('#annonces').onclick=e=>{const c=e.target.closest('.chip');if(c){filt=c.dataset.c;annonces();return}
-  const a=e.target.closest('.ann');if(a){a.classList.toggle('open');const id=+a.dataset.id,r=us('read',[]);if(!r.includes(id)){r.push(id);uset('read',r);a.classList.remove('unread')}}};
+  const a=e.target.closest('.ann');if(a){a.classList.toggle('open');const id=a.dataset.id,r=readList();if(!r.includes(id)){r.push(id);ls.set('read_'+U.uid,r);a.classList.remove('unread')}}};
 }
-function frais(){
- const paid=us('paid',[]),sum=FRAIS.tr.reduce((s,t,i)=>s+(paid.includes(i)?t[1]:0),0),pct=Math.round(sum/FRAIS.total*100);
- $('#frais').innerHTML=`<h2>Frais académiques 2026-2027</h2><div class="card"><div class="mute">Classe montante · ton suivi personnel</div><div class="row"><b style="font-size:22px">${sum} $</b><span class="mute">sur ${FRAIS.total} $</span></div><div class="bar"><div style="width:${pct}%"></div></div><div class="mute">Reste à payer : ${FRAIS.total-sum} $</div></div>
- ${FRAIS.tr.map((t,i)=>{const p=paid.includes(i),d=daysTo(t[2]);return `<div class="card"><div class="row"><div><b>${t[0]} : ${t[1]} $</b><div class="mute">Avant le ${t[3]}${!p&&d>=0?' · '+d+' jour(s)':''}</div></div><span class="tag ${p?'ok':d<0?'bad':''}">${p?'Payée':d<0?'En retard':'À payer'}</span></div><button class="btn alt" data-i="${i}" style="margin:10px 0 0">${p?'Annuler le marquage':'Marquer comme payée'}</button></div>`}).join('')}
- <div class="card mute">Source : communiqué n° 570/2026 du Secrétariat général académique. Classes de recrutement : 350 $ en tranche unique (avant le 21 novembre 2026). Le marquage « payée » est ton propre suivi : il ne remplace pas le reçu officiel.</div>`;
- $('#frais').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,p=us('paid',[]),k=p.indexOf(i);k<0?p.push(i):p.splice(k,1);uset('paid',p);frais()};
+function fraisView(){
+ const F=frais();if(!F.ys.length){$('#frais').innerHTML='<h2>Frais académiques</h2><div class="card mute">Aucun frais publié pour ta promotion pour l’instant.</div>';return}
+ const y=F.ys[0],L=F.m[y],paid=U.paid||[],tot=L.reduce((s,f)=>s+f.montant,0),sum=L.reduce((s,f)=>s+(paid.includes(f.id)?f.montant:0),0),pct=tot?Math.round(sum/tot*100):0;
+ $('#frais').innerHTML=`<h2>Frais académiques ${esc(y)}</h2><div class="card"><div class="mute">Ton suivi personnel</div><div class="row"><b style="font-size:22px">${sum} $</b><span class="mute">sur ${tot} $</span></div><div class="bar"><div style="width:${pct}%"></div></div><div class="mute">Reste à payer : ${tot-sum} $</div></div>
+ ${L.map(f=>{const p=paid.includes(f.id),d=daysTo(f.echeance);return `<div class="card"><div class="row"><div><b>${esc(f.libelle)} : ${f.montant} $</b><div class="mute">Avant le ${fmtD(f.echeance)}${!p&&d>=0?' · '+d+' jour(s)':''}</div></div><span class="tag ${p?'ok':d<0?'bad':''}">${p?'Payée':d<0?'En retard':'À payer'}</span></div><button class="btn alt" data-i="${f.id}" style="margin:10px 0 0">${p?'Annuler le marquage':'Marquer comme payée'}</button></div>`}).join('')}
+ <div class="card mute">Les montants viennent des communiqués officiels publiés par le chef de promotion. Le marquage « payée » est ton propre suivi : il ne remplace pas le reçu officiel.</div>`;
+ $('#frais').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const id=b.dataset.i,p=(U.paid||[]).includes(id);guard(()=>updateDoc(doc(db,'users',U.uid),{paid:p?arrayRemove(id):arrayUnion(id)}))};
 }
+const DOCS=['Fiche d’inscription remplie','Preuve de paiement de la tranche en cours','Photo d’identité','Carte d’étudiant de l’année précédente','Attestation de réussite de la promotion précédente'];
 function inscription(){
- const s=us('docs',[]);
+ const s=ls.get('docs_'+U.uid,[]);
  const draw=()=>{const done=s.length,pct=Math.round(done/DOCS.length*100);
   $('#inscription').innerHTML=`<h2>Dossier d’inscription</h2><div class="card"><div class="row"><b>${done} / ${DOCS.length} pièces prêtes</b><span class="mute">${pct} %</span></div><div class="bar"><div style="width:${pct}%"></div></div><div class="mute">${done===DOCS.length?'Dossier complet. Dépose-le selon la procédure officielle.':'Coche chaque pièce quand elle est prête.'}</div></div>
   <div class="card">${DOCS.map((d,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"${s.includes(i)?' checked':''}><span>${d}</span></label>`).join('')}</div>
   <div class="card mute">Cette liste est indicative. La procédure et les pièces officielles sont à confirmer sur la page Inscription du site de l’UNIKIN.</div>`;
-  document.querySelectorAll('#inscription input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i,k=s.indexOf(i);k<0?s.push(i):s.splice(k,1);uset('docs',s);draw()})};
+  document.querySelectorAll('#inscription input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i,k=s.indexOf(i);k<0?s.push(i):s.splice(k,1);ls.set('docs_'+U.uid,s);draw()})};
  draw();
 }
 function resultats(){$('#resultats').innerHTML=`<h2>Résultats académiques</h2><div class="card lock"><i>🔒</i><h3>Bientôt disponible</h3><p class="mute">La consultation des résultats demande l’autorisation de la Faculté et une protection stricte des données. Elle est prévue pour une version ultérieure.</p></div>`}
 const QS=[['Quelles informations consultes-tu le plus ?',['Horaires','Cours','Annonces','Frais','Inscription']],['Comment les obtiens-tu aujourd’hui ?',['Groupe de communication','Camarades','Affichage','Autorités académiques']]];
 function enquete(){
- const all=us('survey',[]);
- $('#enquete').innerHTML=`<h2>Donne ton avis</h2><div class="card mute">Tes réponses aident à choisir les rubriques prioritaires. Elles restent sur cet appareil.</div>
+ $('#enquete').innerHTML=`<h2>Donne ton avis</h2><div class="card mute">Tes réponses sont anonymes et aident à choisir les rubriques prioritaires.</div>
  <div class="card">${QS.map((q,i)=>`<b>${q[0]}</b><select id="s${i}">${q[1].map(o=>`<option>${o}</option>`).join('')}</select>`).join('')}
- <b>Une suggestion ?</b><textarea id="s2" rows="3" placeholder="Écris librement"></textarea><button class="btn" id="send">Envoyer ma réponse</button></div>
- <div class="card row"><span><b>${all.length}</b> réponse(s)</span><button class="chip" id="exp">Copier</button></div>`;
- $('#send').onclick=()=>{all.push({promo:U.promo,info:$('#s0').value,canal:$('#s1').value,suggestion:$('#s2').value.trim()});uset('survey',all);toast('Merci pour ta réponse !');enquete()};
- $('#exp').onclick=async()=>{try{await navigator.clipboard.writeText(all.length?JSON.stringify(all,null,1):'Aucune réponse');toast('Copié')}catch(e){toast('Copie impossible')}};
+ <b>Une suggestion ?</b><textarea id="s2" rows="3" placeholder="Écris librement"></textarea><button class="btn" id="send">Envoyer ma réponse</button></div>`;
+ $('#send').onclick=async()=>{if(await guard(()=>addDoc(collection(db,'avis'),{promo:U.promo,info:$('#s0').value,canal:$('#s1').value,suggestion:$('#s2').value.trim(),createdAt:serverTimestamp()}))){toast('Merci pour ta réponse !');$('#s2').value=''}};
 }
-function isDark(){const r=document.documentElement;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches)}
+
+/* ---------- Gestion (chef de promotion) ---------- */
+const selCible=id=>`<label class="f">Pour qui ?</label><select id="${id}"><option value="${esc(U.promo)}">Ma promotion (${esc(U.promo)})</option><option value="all">Toutes les promotions</option></select>`;
+function gestion(){
+ if(!isCp()){location.hash='accueil';return}
+ const {m,keys}=timetables(),T=keys[0]||'',F=frais(),Y=F.ys[0]||'2026-2027';
+ $('#gestion').innerHTML=`<h2>Gestion de la promotion</h2><div class="card mute">Ce que tu publies ici apparaît chez tous les étudiants concernés. Vérifie bien avant de publier.</div>
+ <div class="card"><h3>📣 Publier une annonce</h3>${selCible('acb')}<label class="f">Catégorie</label><select id="ac"><option>Cours</option><option>Finance</option><option>Administration</option><option>Autre</option></select><label class="f">Titre</label><input type="text" id="at"><label class="f">Texte</label><textarea id="ax" rows="4"></textarea><button class="btn" id="pa">Publier l’annonce</button>
+ ${annSorted().slice(0,8).map(a=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="mute">${esc(a.t)}</span><button class="sm" data-del="annonces:${a.id}">Supprimer</button></div>`).join('')}</div>
+ <div class="card"><h3>🗓️ Ajouter un créneau d’horaire</h3><div class="mute" style="margin-bottom:8px">Pour un nouvel horaire, change le titre (ex. « 4e semestre · du … au … »). Pour compléter l’horaire actuel, garde le même titre.</div>${selCible('hcb')}<label class="f">Titre de l’horaire</label><input type="text" id="ht" value="${esc(T)}" placeholder="3e semestre · 26 oct. 2026 – 26 janv. 2027"><label class="f">Jour</label><select id="hj">${ORD.map(d=>`<option>${d}</option>`).join('')}</select><div class="row"><div style="flex:1"><label class="f">Début</label><input type="time" id="hd" value="08:00"></div><div style="flex:1"><label class="f">Fin</label><input type="time" id="hf" value="12:00"></div></div><label class="f">Cours (ou TPE)</label><input type="text" id="hc"><label class="f">Enseignant</label><input type="text" id="he"><label class="f">Local</label><input type="text" id="hl"><button class="btn" id="ph">Ajouter le créneau</button>
+ ${T?`<div class="mute" style="margin:6px 0">Créneaux de « ${esc(T)} »</div>`+m[T].map(s=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="mute">${s.jour} ${hh(s.debut)} · ${esc(s.cours)}</span><button class="sm" data-del="horaires:${s.id}">Supprimer</button></div>`).join(''):''}</div>
+ <div class="card"><h3>💳 Ajouter une tranche de frais</h3>${selCible('fcb')}<label class="f">Année académique</label><input type="text" id="fa" value="${esc(Y)}"><label class="f">Libellé</label><input type="text" id="fl" placeholder="1re tranche"><label class="f">Montant (USD)</label><input type="number" id="fm" min="0"><label class="f">Date limite</label><input type="date" id="fd"><button class="btn" id="pf">Ajouter la tranche</button>
+ ${(F.m[Y]||[]).map(f=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="mute">${esc(f.libelle)} · ${f.montant} $ · ${fmtD(f.echeance)}</span><button class="sm" data-del="frais:${f.id}">Supprimer</button></div>`).join('')}</div>
+ <div class="card"><h3>🗣️ Avis des étudiants</h3><button class="btn alt" id="av">Copier les avis reçus</button></div>
+ ${!DATA.annonces.length&&!DATA.horaires.length&&!DATA.frais.length?'<div class="card"><h3>Données de départ</h3><div class="mute" style="margin-bottom:8px">Charge l’horaire L2 LMD A, les frais 2026-2027 et les premières annonces pour ta promotion.</div><button class="btn alt" id="seed">Charger les données de départ</button></div>':''}`;
+ const g=id=>$('#'+id).value.trim();
+ $('#pa').onclick=async()=>{if(!g('at')||!g('ax'))return toast('Titre et texte obligatoires');if(await guard(()=>addDoc(collection(db,'annonces'),{promo:g('acb'),cat:g('ac'),t:g('at'),x:g('ax'),auteur:U.nom+' '+U.post,createdAt:serverTimestamp()}))){toast('Annonce publiée');$('#at').value=$('#ax').value=''}};
+ $('#ph').onclick=async()=>{if(!g('ht')||!g('hc')||!g('hd')||!g('hf'))return toast('Titre, heures et cours obligatoires');if(await guard(()=>addDoc(collection(db,'horaires'),{promo:g('hcb'),titre:g('ht'),jour:g('hj'),debut:g('hd'),fin:g('hf'),cours:g('hc'),enseignant:g('he'),local:g('hl'),createdAt:serverTimestamp()}))){toast('Créneau ajouté');$('#hc').value=$('#he').value=$('#hl').value=''}};
+ $('#pf').onclick=async()=>{const mt=parseFloat(g('fm'));if(!g('fl')||!(mt>=0)||!g('fd')||!g('fa'))return toast('Tous les champs sont obligatoires');if(await guard(()=>addDoc(collection(db,'frais'),{promo:g('fcb'),annee:g('fa'),libelle:g('fl'),montant:mt,echeance:g('fd'),createdAt:serverTimestamp()}))){toast('Tranche ajoutée');$('#fl').value=$('#fm').value=$('#fd').value=''}};
+ $('#av').onclick=async()=>{try{const s=await getDocs(collection(db,'avis'));const t=JSON.stringify(s.docs.map(d=>{const x=d.data();return {promo:x.promo,info:x.info,canal:x.canal,suggestion:x.suggestion}}),null,1);await navigator.clipboard.writeText(t);toast(s.size+' avis copié(s)')}catch(e){toast('Copie impossible')}};
+ const sd=$('#seed');if(sd)sd.onclick=()=>guard(async()=>{
+  const p=U.promo,b=writeBatch(db),now=serverTimestamp(),R=(t,v)=>b.set(doc(collection(db,t)),{promo:p,...v,createdAt:now});
+  const titre='3e semestre · 26 oct. 2026 – 26 janv. 2027',M=['08:00','12:00'],A=['14:00','17:00'],TPE=['TPE','Travail personnel de l’étudiant',''];
+  const S=[['Lundi',M,TPE],['Lundi',A,['Comptabilité de société','Prof. Lukuitshi','Local 30']],['Mardi',M,['Mathématiques analyse','Prof. Ekembe','Local 24']],['Mardi',A,['Analyse financière','Dr Takubila','Local 24']],['Mercredi',M,TPE],['Mercredi',A,['Technique d’enquête','Prof. Sinzidi','Local 30']],['Jeudi',M,['Gestion des projets','Prof. Mayembe','Local 24']],['Jeudi',A,['Statistique inférentielle','Prof. Kankwanda (suppl. Dr Wangi)','Local 24']],['Vendredi',M,TPE],['Vendredi',A,['Mathématiques algèbre','Prof. Kalonda','Local 30']],['Samedi',M,['Entrepreneuriat','Prof. Baende','Local 30']],['Samedi',A,TPE]];
+  S.forEach(s=>R('horaires',{titre,jour:s[0],debut:s[1][0],fin:s[1][1],cours:s[2][0],enseignant:s[2][1],local:s[2][2]}));
+  R('frais',{annee:'2026-2027',libelle:'1re tranche',montant:200,echeance:'2026-12-30'});R('frais',{annee:'2026-2027',libelle:'2e tranche',montant:100,echeance:'2027-02-28'});
+  R('annonces',{cat:'Finance',dateLabel:'Communiqué n° 570/2026',t:'Frais académiques 2026-2027 : montants et échéances',x:'Classes montantes : 300 $ en deux tranches. 1re tranche de 200 $ à payer au plus tard le 30 décembre 2026. 2e tranche de 100 $ à payer au plus tard le 28 février (le communiqué indique 2026 ; l’année exacte est à confirmer au secrétariat).',auteur:'Système'});
+  R('annonces',{cat:'Cours',dateLabel:'Fait le 5 octobre 2026',t:'Horaire du 3e semestre, promotion L2 LMD A',x:'Les cours se déroulent du 26 octobre 2026 au 26 janvier 2027. Matin de 8h00 à 12h00, après-midi de 14h00 à 17h00.',auteur:'Système'});
+  await b.commit();toast('Données de départ chargées')});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b||!isCp())return;const [c,id]=b.dataset.del.split(':');if(confirm('Supprimer cet élément pour tous les étudiants ?'))guard(()=>deleteDoc(doc(db,c,id)))});
+
+/* ---------- Profil ---------- */
+const isDark=()=>{const r=document.documentElement;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches)};
 function profil(){
- $('#profil').innerHTML=`<h2>Mon profil</h2><div class="card" style="text-align:center"><div class="av big" id="pav" style="margin:0 auto 10px"></div><b style="font-size:18px">${esc(U.nom)} ${esc(U.post)} ${esc(U.pre)}</b><div class="mute">${esc(U.email)}</div><div class="mute" style="margin-top:6px">${esc(U.promo)}<br>Faculté des Sciences économiques et de gestion<br>Université de Kinshasa (UNIKIN)</div><input type="file" id="ph" accept="image/*" hidden><button class="btn alt" id="phb" style="margin-top:12px">${U.photo?'Changer ma photo':'Ajouter ma photo'}</button></div>
+ $('#profil').innerHTML=`<h2>Mon profil</h2><div class="card" style="text-align:center"><div class="av big" id="pav" style="margin:0 auto 10px"></div><b style="font-size:18px">${esc(U.nom)} ${esc(U.post)} ${esc(U.pre)}</b>${isCp()?'<div><span class="tag">Chef de promotion</span></div>':''}<div class="mute">${esc(U.email)}</div><div class="mute" style="margin-top:6px">${esc(U.promo)}<br>Faculté des Sciences économiques et de gestion<br>Université de Kinshasa (UNIKIN)</div><input type="file" id="ph" accept="image/*" hidden><button class="btn alt" id="phb" style="margin-top:12px">${U.photo?'Changer ma photo':'Ajouter ma photo'}</button></div>
  <div class="card row"><span>Mode sombre</span><button class="chip${isDark()?' on':''}" id="t2">${isDark()?'Activé':'Désactivé'}</button></div>
  <button class="btn alt" id="out">Se déconnecter</button><button class="btn del" id="del">Supprimer mon compte</button>
  <p class="mute">Prototype réalisé dans le cadre du cours de Gestion de projet. Il ne remplace pas les systèmes officiels de la Faculté.</p>`;
  avatar($('#pav'));
  $('#phb').onclick=()=>$('#ph').click();
- $('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,256,256);U.photo=c.toDataURL('image/jpeg',.8);const a=users();a[U.email]=U;store.set('users',a);avatar($('#hav'));profil();toast('Photo enregistrée')};i.src=r.result};r.readAsDataURL(f)};
- $('#t2').onclick=()=>{const r=document.documentElement;r.dataset.theme=isDark()?'light':'dark';store.set('theme',r.dataset.theme);profil()};
- $('#out').onclick=()=>{store.del('session');U=null;location.hash='';showAuth('login')};
- $('#del').onclick=()=>{if(!confirm('Supprimer définitivement ton compte et tes données sur cet appareil ?'))return;const a=users();delete a[U.email];store.set('users',a);['read','paid','docs','survey'].forEach(k=>store.del('u_'+U.email+'_'+k));store.del('session');U=null;location.hash='';showAuth('register')};
+ $('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);guard(()=>updateDoc(doc(db,'users',U.uid),{photo:c.toDataURL('image/jpeg',.7)})).then(ok=>ok&&toast('Photo enregistrée'))};i.src=r.result};r.readAsDataURL(f)};
+ $('#t2').onclick=()=>{const r=document.documentElement;r.dataset.theme=isDark()?'light':'dark';ls.set('theme',r.dataset.theme);profil()};
+ $('#out').onclick=()=>{location.hash='';AU.signOut(auth)};
+ $('#del').onclick=async()=>{if(!confirm('Supprimer définitivement ton compte et tes données ?'))return;try{await deleteDoc(doc(db,'users',U.uid));await AU.deleteUser(auth.currentUser);toast('Compte supprimé')}catch(e){toast('Reconnecte-toi puis réessaie')}};
 }
-const R={accueil,horaires,cours,annonces,frais,inscription,resultats,enquete,profil};
+const R={accueil,horaires,cours,annonces,frais:fraisView,inscription,resultats,enquete,gestion,profil};
 function route(){
  if(!U)return;
- let h=(location.hash||'#accueil').slice(1);if(!R[h])h='accueil';
+ const h=curView();
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===h));
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===h));
  R[h]();window.scrollTo(0,0);
 }
-const th=store.get('theme',null);if(th)document.documentElement.dataset.theme=th;
 addEventListener('hashchange',route);
-const ses=store.get('session',null),all0=users();
-if(ses&&all0[ses]){U=all0[ses];start()}else showAuth(Object.keys(all0).length?'login':'register');
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 </body>
